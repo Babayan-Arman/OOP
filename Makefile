@@ -6,10 +6,15 @@ TARGET := app
 
 INCLUDES := -Isource
 
+INCLUDES += -Isource/products
+INCLUDES += -Isource/custom_types
+INCLUDES += -Isource/makers
 INCLUDES += -Isource/comands
-INCLUDES += -Isource/parser
 INCLUDES += -Isource/registrator
+INCLUDES += -Isource/producer
 INCLUDES += -Isource/tokenizer
+INCLUDES += -Isource/parser
+INCLUDES += -Isource/configs
 
 # === Компилятор и флаги ===
 CXX := g++

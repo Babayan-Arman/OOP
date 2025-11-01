@@ -1,9 +1,11 @@
 #pragma once
 
-// #include "comands.h"
+#include <iostream>
 #include <unordered_set>
 #include <unordered_map>
 #include <vector>
+#include <memory>
+#include "maker.h"
 
 enum have_args
 {
@@ -25,10 +27,10 @@ enum parameter
     COORD2,     
     COLOR,      
     TEXT,       
-    TEXT_TYPE, 
-    TEXT_DIR,   
-    NAME,       
-    NONE
+    TEXT_FONT, 
+    TEXT_MOD,
+    TEXT_ALLIGN,   
+    SHAPE_NAME       
 };
 
 
@@ -89,6 +91,26 @@ public:
             Registrator::arg_parameters[cmd_name].insert({opt_names[x],opt_param[x]});
     }
 
+    static void register_maker (const std::string& cmd_name, std::unique_ptr<maker> cmd_maker)
+    {
+        cmd_makers[cmd_name] = std::move(cmd_maker);
+    } 
+
+    static void maker_set_cmd(const std::string& cmd_name,const std::string& value)
+    {
+        cmd_makers[cmd_name]->make_cmd(value);
+    }
+
+    static void maker_set_opt(const std::string& cmd_name,const std::string& opt_name, std::string& value)
+    {
+        cmd_makers[cmd_name]->make_opt(opt_name,value);
+    }
+
+    static product* get_product (const std::string& cmd_name)
+    {
+        return cmd_makers[cmd_name]->get_instance();
+    }
+
     static bool find_comand(std::string token) 
     {
         return names.find(token) != names.end();
@@ -122,15 +144,17 @@ public:
  
     ~Registrator() {}
 private:
-    static  std::unordered_map<std::string, std::unordered_set<std::string>>           names; 
-    static  std::unordered_map<std::string,have_args>                                  cmd_types; 
-    static  std::unordered_map<std::string,parameter>                                  cmd_parameters; 
-    static  std::unordered_map<std::string, std::unordered_map<std::string,arg_type>>  arg_types; 
+    static  std::unordered_map<std::string, std::unordered_set<std::string>> names; 
+    static  std::unordered_map<std::string,have_args> cmd_types; 
+    static  std::unordered_map<std::string,parameter> cmd_parameters; 
+    static  std::unordered_map<std::string, std::unordered_map<std::string,arg_type>> arg_types; 
     static  std::unordered_map<std::string, std::unordered_map<std::string,parameter>> arg_parameters; 
+    static  std::unordered_map<std::string, std::unique_ptr<maker>> cmd_makers;
 };
 
-std::unordered_map<std::string, std::unordered_set<std::string>>           Registrator::names = {};
-std::unordered_map<std::string,have_args>                                  Registrator::cmd_types = {};
-std::unordered_map<std::string,parameter>                                  Registrator::cmd_parameters = {};
-std::unordered_map<std::string, std::unordered_map<std::string,arg_type>>  Registrator::arg_types = {};
+std::unordered_map<std::string, std::unordered_set<std::string>> Registrator::names = {};
+std::unordered_map<std::string,have_args> Registrator::cmd_types = {};
+std::unordered_map<std::string,parameter> Registrator::cmd_parameters = {};
+std::unordered_map<std::string, std::unordered_map<std::string,arg_type>> Registrator::arg_types = {};
 std::unordered_map<std::string, std::unordered_map<std::string,parameter>> Registrator::arg_parameters = {};
+std::unordered_map<std::string, std::unique_ptr<maker>> Registrator::cmd_makers = {};
