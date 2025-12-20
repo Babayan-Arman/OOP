@@ -14,7 +14,6 @@ public:
         return this;
     }
 
-
     text_obj()
     {
         this->position.str_to_coord("0,0");
@@ -23,7 +22,6 @@ public:
         background_color.str_to_color("255,255,255,255");
     }
 
-    //when we remove text
     void shift_left()
     {
         id--;
@@ -38,7 +36,7 @@ public:
     {
         id = text_id;
     }
-    
+
     void change_value (std::string value)
     {
         this->value.set_value(value);
@@ -63,7 +61,7 @@ public:
     {
         value.set_color(input);
     }
-    
+
     void change_background_color (std::string input)
     {
         background_color.str_to_color(input);
@@ -79,7 +77,6 @@ public:
         weight.str_to_num(input);
     }
 
-    
     std::string get_value ()
     {
         return value.get_value();
@@ -112,12 +109,12 @@ public:
 
     unsigned int get_length ()
     {
-        length.get_num();
+        return length.get_num();
     }
 
     unsigned int get_weight ()
     {
-        weight.get_num();
+        return weight.get_num();
     }
 
     unsigned int* get_position()
@@ -125,7 +122,6 @@ public:
         return position.get_coord();
     }
 
-    //use for product test
     void print_text()
     {
         std::cout << "from text\n";

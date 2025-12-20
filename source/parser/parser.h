@@ -4,8 +4,6 @@
 #include "registrator.h"
 #include "configs.h"
 
-
-
 cmd_config parser (std::istream& input)
 {
     cmd_config temp_cnfg;
@@ -26,7 +24,7 @@ cmd_config parser (std::istream& input)
             comand = temp_cnfg.get_cmd();
 
             have_args cmd_type = Registrator::get_comand_type(comand);
-           
+
             if(cmd_type == MUST) 
             {
                 std::cout << "comand type = MUST \n";
@@ -54,7 +52,6 @@ cmd_config parser (std::istream& input)
                     temp = tokenizer(input);
                     break;
 
-
                 case COORD:
                     if(temp.type != NUM)
                     {
@@ -69,7 +66,7 @@ cmd_config parser (std::istream& input)
 
                         temp_coord += temp.value;
                         temp_coord.push_back(',');
-                        
+
                         temp = tokenizer(input);
                         if(temp.type != NUM)
                         {
@@ -102,7 +99,7 @@ cmd_config parser (std::istream& input)
 
                         temp_coord += temp.value;
                         temp_coord.push_back(',');
-                        
+
                         for(int i =0; i < 2; i++)
                         {
                             temp = tokenizer(input);
@@ -117,7 +114,7 @@ cmd_config parser (std::istream& input)
 
                                 temp_coord += temp.value;
                                 temp_coord.push_back(',');
-                               
+
                             }
                         }
 
@@ -185,13 +182,12 @@ cmd_config parser (std::istream& input)
                                 std::cout <<"number must be in {0->255}!\n";
                                 return temp_cnfg;
                             }
-                            
 
                             std::cout << temp.value  << "  ";
 
                             temp_coord += temp.value;
                             temp_coord.push_back(',');
-                            
+
                             temp = tokenizer(input);
 
                             if(!color::check_num(temp.value))
@@ -200,7 +196,6 @@ cmd_config parser (std::istream& input)
                                 std::cout <<"number must be in {0->255}!\n";
                                 return temp_cnfg;
                             }
-                           
 
                             std::cout << temp.value  << "  ";
 
@@ -282,7 +277,7 @@ cmd_config parser (std::istream& input)
                     }
                     temp = tokenizer(input);
                     break;  
-                    
+
                 case TEXT_MOD:
                     if(temp.type != WORD)
                     {
@@ -315,23 +310,31 @@ cmd_config parser (std::istream& input)
                     }
                     temp = tokenizer(input);
                     break;
-    
+
                 default:
                     temp = tokenizer(input);
                     break;
                 }
-               
+
             }
             else if(cmd_type == CANT) 
             {
                 std::cout << "comand type = CANT \n";
                 temp = tokenizer(input);
-                if(!Registrator::find_option(comand,temp.value)) 
+                if(temp.value == "\n")
+                {
+                    temp_cnfg.cmd_value("none");
+                    return temp_cnfg;
+                }
+                else if(!Registrator::find_option(comand,temp.value))
                 {
                     temp_cnfg.wrong_comand();
                     return temp_cnfg;
                 }
-                temp_cnfg.cmd_value("none");
+                else
+                {
+                    temp_cnfg.cmd_value("none");
+                }
             }
             else 
             {
@@ -357,7 +360,6 @@ cmd_config parser (std::istream& input)
                             temp = tokenizer(input);
                             break;
 
-
                         case COORD:
                             if(temp.type != NUM)
                             {
@@ -372,7 +374,7 @@ cmd_config parser (std::istream& input)
 
                                 temp_coord += temp.value;
                                 temp_coord.push_back(',');
-                                
+
                                 temp = tokenizer(input);
                                 if(temp.type != NUM)
                                 {
@@ -405,7 +407,7 @@ cmd_config parser (std::istream& input)
 
                                 temp_coord += temp.value;
                                 temp_coord.push_back(',');
-                                
+
                                 for(int i =0; i < 2; i++)
                                 {
                                     temp = tokenizer(input);
@@ -420,7 +422,7 @@ cmd_config parser (std::istream& input)
 
                                         temp_coord += temp.value;
                                         temp_coord.push_back(',');
-                                    
+
                                     }
                                 }
 
@@ -488,13 +490,12 @@ cmd_config parser (std::istream& input)
                                         std::cout <<"number must be in {0->255}!\n";
                                         return temp_cnfg;
                                     }
-                                    
 
                                     std::cout << temp.value  << "  ";
 
                                     temp_coord += temp.value;
                                     temp_coord.push_back(',');
-                                    
+
                                     temp = tokenizer(input);
 
                                     if(!color::check_num(temp.value))
@@ -503,7 +504,6 @@ cmd_config parser (std::istream& input)
                                         std::cout <<"number must be in {0->255}!\n";
                                         return temp_cnfg;
                                     }
-                                
 
                                     std::cout << temp.value  << "  ";
 
@@ -535,17 +535,21 @@ cmd_config parser (std::istream& input)
                             break;
 
                         case TEXT:
-                            if(temp.type != STR)
+                            if(temp.type == STR)
+                            {
+                                std::cout << "text " << temp.value << ":\n";
+                                temp_cnfg.cmd_value(temp.value);
+                                temp = tokenizer(input);
+                            }
+                            else if(temp.value == "\n")
+                            {
+                                temp_cnfg.cmd_value("none");
+                            }
+                            else
                             {
                                 temp_cnfg.wrong_comand();
                                 return temp_cnfg;
                             }
-                            else
-                            {
-                                std::cout << "text " << temp.value << ":\n";
-                                temp_cnfg.cmd_value(temp.value);
-                            }
-                            temp = tokenizer(input);
                             break;
 
                         case TEXT_FONT:
@@ -585,7 +589,7 @@ cmd_config parser (std::istream& input)
                             }
                             temp = tokenizer(input);
                             break;  
-                            
+
                         case TEXT_MOD:
                             if(temp.type != WORD)
                             {
@@ -604,7 +608,6 @@ cmd_config parser (std::istream& input)
                             }
                             temp = tokenizer(input);
                             break;      
-
 
                         case SHAPE_NAME:
                             if(temp.type != WORD)
@@ -674,7 +677,6 @@ cmd_config parser (std::istream& input)
                             temp = tokenizer(input);
                             break;
 
-
                         case COORD:
                             if(temp.type != NUM)
                             {
@@ -736,7 +738,7 @@ cmd_config parser (std::istream& input)
 
                                         temp_coord += temp.value;
                                         temp_coord.push_back(',');
-                                    
+
                                     }
                                 }
 
@@ -804,13 +806,12 @@ cmd_config parser (std::istream& input)
                                         std::cout <<"number must be in {0->255}!\n";
                                         return temp_cnfg;
                                     }
-                                    
 
                                     std::cout << temp.value  << "  ";
 
                                     temp_coord += temp.value;
                                     temp_coord.push_back(',');
-                                    
+
                                     temp = tokenizer(input);
 
                                     if(!color::check_num(temp.value))
@@ -819,7 +820,6 @@ cmd_config parser (std::istream& input)
                                         std::cout <<"number must be in {0->255}!\n";
                                         return temp_cnfg;
                                     }
-                                
 
                                     std::cout << temp.value  << "  ";
 
@@ -906,7 +906,7 @@ cmd_config parser (std::istream& input)
                             }
                             temp = tokenizer(input);
                             break;  
-                            
+
                         case TEXT_MOD:
                             if(temp.type != WORD)
                             {
@@ -926,7 +926,6 @@ cmd_config parser (std::istream& input)
                             temp = tokenizer(input);
                             break;   
 
-
                         case SHAPE_NAME:
                             if(temp.type != WORD)
                             {
@@ -945,7 +944,7 @@ cmd_config parser (std::istream& input)
                             temp = tokenizer(input);
                             break;
                     }
-                
+
                 }
                 else
                 {
@@ -962,6 +961,6 @@ cmd_config parser (std::istream& input)
             return temp_cnfg;
         }
     }
-    
+
     return temp_cnfg;
 }

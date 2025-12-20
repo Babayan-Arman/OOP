@@ -3,11 +3,10 @@
 #include "registrator.h"
 #include "product.h"
 
-
 class producer
 {
 public:
-    
+
     void set_cmd(std::string cmd_name,std::string value)
     {
         this->cmd_name = cmd_name;
@@ -27,4 +26,3 @@ public:
 private:
     std::string cmd_name;
 };
-

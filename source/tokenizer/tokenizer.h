@@ -17,7 +17,7 @@ struct token
 
 token tokenizer (std::istream& input)
 {
-     
+
     char temp;
     token str;
     str.type = STR;

@@ -15,6 +15,9 @@ INCLUDES += -Isource/producer
 INCLUDES += -Isource/tokenizer
 INCLUDES += -Isource/parser
 INCLUDES += -Isource/configs
+INCLUDES += -Isource/presentation
+INCLUDES += -Isource/history
+INCLUDES += -Isource/application
 
 # === Компилятор и флаги ===
 CXX := g++
@@ -37,6 +40,7 @@ $(BUILD_DIR)/%.o: $(SRC_DIR)/%.cpp
 	@mkdir -p $(BUILD_DIR)
 	@echo "Compiling $< ..."
 	$(CXX) $(CXXFLAGS) $(INCLUDES) -c $< -o $@
+
 
 
 # === Дополнительные цели ===

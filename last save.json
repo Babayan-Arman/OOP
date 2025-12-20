@@ -1,0 +1,150 @@
+{
+    "current_slide_index": 4,
+    "slides": [
+        {
+            "background_color": {
+                "a": 255,
+                "b": 255,
+                "g": 255,
+                "r": 255
+            },
+            "id": 0,
+            "margin_bottom": 0,
+            "margin_left": 0,
+            "margin_right": 0,
+            "margin_top": 0,
+            "texts": []
+        },
+        {
+            "background_color": {
+                "a": 255,
+                "b": 0,
+                "g": 255,
+                "r": 0
+            },
+            "id": 1,
+            "margin_bottom": 0,
+            "margin_left": 0,
+            "margin_right": 0,
+            "margin_top": 0,
+            "texts": [
+                {
+                    "allignment": "right",
+                    "background_color": {
+                        "a": 255,
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                    },
+                    "font": "ariel",
+                    "length": 1,
+                    "mod": "simple",
+                    "position": [
+                        0,
+                        0
+                    ],
+                    "text_color": {
+                        "a": 255,
+                        "b": 0,
+                        "g": 0,
+                        "r": 0
+                    },
+                    "value": "green",
+                    "weight": 1
+                }
+            ]
+        },
+        {
+            "background_color": {
+                "a": 255,
+                "b": 0,
+                "g": 165,
+                "r": 255
+            },
+            "id": 2,
+            "margin_bottom": 0,
+            "margin_left": 0,
+            "margin_right": 0,
+            "margin_top": 0,
+            "texts": []
+        },
+        {
+            "background_color": {
+                "a": 255,
+                "b": 255,
+                "g": 0,
+                "r": 0
+            },
+            "id": 3,
+            "margin_bottom": 0,
+            "margin_left": 0,
+            "margin_right": 0,
+            "margin_top": 0,
+            "texts": [
+                {
+                    "allignment": "right",
+                    "background_color": {
+                        "a": 255,
+                        "b": 0,
+                        "g": 0,
+                        "r": 255
+                    },
+                    "font": "ariel",
+                    "length": 1,
+                    "mod": "simple",
+                    "position": [
+                        0,
+                        0
+                    ],
+                    "text_color": {
+                        "a": 255,
+                        "b": 0,
+                        "g": 0,
+                        "r": 0
+                    },
+                    "value": "orange",
+                    "weight": 1
+                }
+            ]
+        },
+        {
+            "background_color": {
+                "a": 255,
+                "b": 255,
+                "g": 255,
+                "r": 255
+            },
+            "id": 4,
+            "margin_bottom": 0,
+            "margin_left": 0,
+            "margin_right": 0,
+            "margin_top": 0,
+            "texts": [
+                {
+                    "allignment": "right",
+                    "background_color": {
+                        "a": 255,
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                    },
+                    "font": "ariel",
+                    "length": 1,
+                    "mod": "simple",
+                    "position": [
+                        0,
+                        0
+                    ],
+                    "text_color": {
+                        "a": 255,
+                        "b": 0,
+                        "g": 0,
+                        "r": 0
+                    },
+                    "value": "asdad",
+                    "weight": 1
+                }
+            ]
+        }
+    ]
+}

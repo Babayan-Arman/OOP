@@ -73,4 +73,3 @@ protected:
     std::vector<std::string> opt_names;
     std::vector<std::string> opt_values;
 };
-

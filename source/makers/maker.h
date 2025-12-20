@@ -10,4 +10,3 @@ public:
     virtual void make_opt(std::string opt_name, std::string value) = 0; 
     virtual product* get_instance() = 0;
 };
-

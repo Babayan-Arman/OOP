@@ -22,7 +22,7 @@ public:
     {
         return std::stoi(number) < 256;
     }
-    
+
     static void print_color ()
     {
         for(auto x : color::color_name_to_RGBA)
@@ -36,7 +36,6 @@ public:
         return color_name_to_RGBA.find(name) != color_name_to_RGBA.end();
     }
 
-    //for me
     void print_value()
     {
         std::cout << "red = " << (int)value.r << "\n" 
@@ -44,7 +43,7 @@ public:
                   << "blue = " << (int)value.b << "\n" 
                   << "tp = " << (int)value.a << "\n" ;
     }
-    
+
     void str_to_color(std::string number)
     {
         int i = 0;
@@ -84,21 +83,19 @@ public:
                 return;
             temp_num = "";
             temp = number[i++];
-           
+
             while(temp >= '0' && temp <= '9' )
             {
                 temp_num.push_back(temp);
                 temp = number[i++];
             }
             value.a = std::stoi(temp_num);
-            // if(i >= number.size()) 
-            //     return;
             temp_num = "";
             temp = number[i++];
 
         }
     }
-    
+
     void change_red(std::string red)
     {
         value.r = std::stoi(red);
@@ -109,12 +106,10 @@ public:
         value.g = std::stoi(green);
     }
 
-
     void change_blue(std::string blue)
     {
         value.b = std::stoi(blue);
     }
-
 
     void change_transparency(std::string transparency)
     {
@@ -126,14 +121,12 @@ public:
         return value;
     }
 
-    
     ~color() {}
 private:
     RGBA value;
     static const std::unordered_map<std::string,RGBA> color_name_to_RGBA;
 
 };
-
 
 const std::unordered_map<std::string,RGBA> color::color_name_to_RGBA = { {"red", {255,0,0,255}},
                                                                          {"blue",{0,0,255,255}},

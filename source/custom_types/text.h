@@ -80,7 +80,6 @@ public:
     {
         return text_color.get_color();
     }
-    // for me
     void print_info ()
     {
         std::cout << "font -> " << font
@@ -94,7 +93,6 @@ private:
     color text_color;
     std::string mod;
     std::string font;
-    //orentation - in degrees(rotation)
     std::string allignment;
     const static std::unordered_set<std::string> mods;
     const static std::unordered_set<std::string> fonts;

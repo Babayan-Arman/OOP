@@ -4,6 +4,7 @@
 #include "num_p.h"
 #include "color.h"
 #include "text_obj.h"
+#include <vector>
 
 class slide : public product
 {
@@ -38,19 +39,16 @@ public:
         id = slides_count - 1;
     }
 
-   
     ~slide()
     {
         slides_count--;
     }
 
-    //when we remove slide
     void shift_left()
     {
         id--;
     }
 
-    //when we add slide
     void shift_right()
     {
         id++;
@@ -135,21 +133,40 @@ public:
     {
         num_p temp;
         temp.str_to_num(position);
-        
-        for(int i = temp.get_num(); i < text_id; i++)
+        unsigned int idx = temp.get_num();
+
+        if(idx < texts.size())
         {
-            texts[i+1].shift_left();
-            texts[i] = texts[i+1];
+            texts.erase(texts.begin() + idx);
+            for(unsigned int i = idx; i < texts.size(); i++)
+            {
+                texts[i].shift_left();
+            }
         }
     }
 
-
-    //use for product test
     void print_slide()
     {
         std::cout << "from slide\n";
     }
-    
+
+    unsigned int get_text_count()
+    {
+        return texts.size();
+    }
+
+    text_obj get_text(unsigned int index)
+    {
+        if(index < texts.size())
+            return texts[index];
+        return text_obj();
+    }
+
+    std::vector<text_obj>& get_texts()
+    {
+        return texts;
+    }
+
 private:
     static unsigned int slides_count;
     unsigned int id; //value
@@ -158,14 +175,12 @@ private:
     num_p margin_bottom;
     num_p margin_left;
     num_p margin_right;
-    
+
     unsigned int text_id; 
     unsigned int shape_id; 
     unsigned int lines_id; 
-    
-    // std::vector<shape> shapes;
+
     std::vector<text_obj> texts;
-    //std::vector<line> lines;
 };
 
 unsigned int slide::slides_count = 0;

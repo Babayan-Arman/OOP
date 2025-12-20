@@ -6,7 +6,7 @@
 class maker_slide : public maker
 {
 public:
-    
+
     virtual void make_cmd(std::string value) 
     {
         if(value == "none")

@@ -33,12 +33,11 @@ enum parameter
     SHAPE_NAME       
 };
 
-
 class Registrator
 {
 public:
     Registrator() {}
-    
+
     static void print_Comands ()
     {
         for(auto x : Registrator::names)
@@ -76,11 +75,11 @@ public:
             std::cout << "} \n\n\n";
         }
 
-        
     } 
 
     static void register_cmd (std::string cmd_name,have_args cmd_type,parameter cmd_param,std::vector<std::string> opt_names,std::vector<arg_type> opt_type,std::vector<parameter> opt_param)
     {
+        Registrator::names[cmd_name];
         for(auto x : opt_names)
             Registrator::names[cmd_name].insert(x);
         Registrator::cmd_types[cmd_name] = cmd_type;
@@ -98,7 +97,10 @@ public:
 
     static void maker_set_cmd(const std::string& cmd_name,const std::string& value)
     {
-        cmd_makers[cmd_name]->make_cmd(value);
+        if(cmd_makers.find(cmd_name) != cmd_makers.end() && cmd_makers[cmd_name] != nullptr)
+        {
+            cmd_makers[cmd_name]->make_cmd(value);
+        }
     }
 
     static void maker_set_opt(const std::string& cmd_name,const std::string& opt_name, std::string& value)
@@ -108,7 +110,11 @@ public:
 
     static product* get_product (const std::string& cmd_name)
     {
-        return cmd_makers[cmd_name]->get_instance();
+        if(cmd_makers.find(cmd_name) != cmd_makers.end() && cmd_makers[cmd_name] != nullptr)
+        {
+            return cmd_makers[cmd_name]->get_instance();
+        }
+        return nullptr;
     }
 
     static bool find_comand(std::string token) 
@@ -141,7 +147,6 @@ public:
         return arg_parameters[cmd][option];
     }
 
- 
     ~Registrator() {}
 private:
     static  std::unordered_map<std::string, std::unordered_set<std::string>> names; 
